@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CropGuard | User Dashboard</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f4f6f5;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+.navbar{
+    background:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 50px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    color:#2f6f44;
+}
+
+.nav-links a{
+    margin-left:25px;
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#2f6f44;
+}
+
+/* =====================
+   HERO SECTION
+===================== */
+.hero{
+    min-height:85vh;
+    background:
+        linear-gradient(rgba(20,80,40,0.55), rgba(20,80,40,0.55)),
+        url("img/Background.png");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;   /* ⭐ ADD THIS */
+    padding:60px;
+}
+
+
+/* HERO CONTENT */
+.hero-content{
+    max-width:1100px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+}
+
+/* MAIN CARD */
+.main-card{
+    background:#e8f5e9;   /* Light green */
+    padding:45px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+
+.main-card small{
+    color:#2f6f44;
+    font-weight:600;
+}
+
+.main-card h1{
+    margin:15px 0;
+    font-size:42px;
+    color:#1f3d2b;
+}
+
+.main-card p{
+    font-size:16px;
+    color:#555;
+    line-height:1.6;
+}
+
+.main-card button{
+    margin-top:25px;
+    padding:14px 32px;
+    background:#2f6f44;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.main-card button:hover{
+    background:#245a36;
+}
+
+/* =====================
+   FEATURE CARDS
+===================== */
+.features{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.feature-card{
+    background:#f3faf1;   /* softer green */
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+}
+
+
+.feature-card h3{
+    margin:0 0 10px;
+    color:#2f6f44;
+}
+
+.feature-card p{
+    font-size:14px;
+    color:#555;
+    line-height:1.5;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:900px){
+    .hero{
+        padding:30px;
+    }
+    .hero-content{
+        grid-template-columns:1fr;
+    }
+    .nav-links{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌱 CropGuard</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="about.php">About Us</a>
+        <a href="upload.html">Upload Image</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <!-- LEFT MAIN CARD -->
+        <div class="main-card">
+            <small>AI-powered crop monitoring</small>
+            <h1>Smart Agricultural<br>Solutions</h1>
+            <p>
+                CropGuard helps farmers detect crop diseases early,
+                analyze plant health using AI-based image recognition,
+                and take preventive actions to protect yield.
+            </p>
+
+            <button onclick="location.href='upload.html'">
+                Upload Crop Image
+            </button>
+
+        </div>
+
+        <!-- RIGHT FEATURES -->
+        <div class="features">
+            <div class="feature-card">
+                <h3>🌿 Disease Detection</h3>
+                <p>
+                    Upload crop images and identify diseases,
+                    pests, or nutrient deficiencies using AI.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Smart Analysis</h3>
+                <p>
+                    Get instant insights and treatment
+                    recommendations for healthier crops.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔔 Early Alerts</h3>
+                <p>
+                    Detect problems early and reduce
+                    crop loss with timely action.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

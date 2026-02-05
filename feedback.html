@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CropGuard | Feedback</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f4f6f5;
+}
+
+
+/* NAVBAR */
+/* =====================
+   NAVBAR
+===================== */
+.navbar{
+    background:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 50px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    color:#2f6f44;
+}
+
+.nav-links a{
+    margin-left:25px;
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#2f6f44;
+}
+
+
+/* BACKGROUND */
+.feedback-section{
+    min-height:calc(100vh - 70px);
+    background:
+        linear-gradient(rgba(20,80,40,0.55), rgba(20,80,40,0.55)),
+        url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* CARD */
+.feedback-card{
+    background:rgba(220,245,230,0.95);
+    width:100%;
+    max-width:900px;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+.feedback-card h1{
+    text-align:center;
+    color:#1f3d2b;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    font-weight:600;
+    color:#2f6f44;
+    display:block;
+    margin-bottom:6px;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+textarea{
+    resize:none;
+    height:110px;
+}
+
+/* ⭐ STAR RATING */
+.star-rating{
+    display:flex;
+    gap:10px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.star{
+    color:#ccc;
+    transition:0.3s;
+}
+
+.star.hover,
+.star.active{
+    color:#ffc107;
+    transform:scale(1.2);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    background:#2f6f44;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#245a36;
+}
+
+.feedback-section{
+    min-height:calc(100vh - 70px);
+    padding:60px 20px;   /* ⭐ Added padding */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.feedback-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌱 CropGuard</div>
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="upload.html">Upload Image</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section">
+
+<div class="feedback-card">
+
+<h1>Feedback</h1>
+
+<form action="save_feedback.php" method="POST" class="feedback-form">
+
+<div class="form-group">
+<label>Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="form-group full-width">
+<label>Rate CropGuard</label>
+
+<div class="star-rating">
+<span class="star" data-value="1">★</span>
+<span class="star" data-value="2">★</span>
+<span class="star" data-value="3">★</span>
+<span class="star" data-value="4">★</span>
+<span class="star" data-value="5">★</span>
+</div>
+
+<input type="hidden" name="rating" id="rating" required>
+</div>
+
+<div class="form-group full-width">
+<label>Your Feedback</label>
+<textarea name="message" required></textarea>
+</div>
+
+<div class="full-width">
+<button type="submit">Submit Feedback</button>
+</div>
+
+</form>
+
+
+</div>
+</section>
+
+<script>
+const stars = document.querySelectorAll(".star");
+const ratingInput = document.getElementById("rating");
+
+stars.forEach(star => {
+
+    star.addEventListener("mouseover", () => {
+        resetStars();
+        highlightStars(star.dataset.value);
+    });
+
+    star.addEventListener("click", () => {
+        ratingInput.value = star.dataset.value;
+        setActiveStars(star.dataset.value);
+    });
+
+});
+
+function highlightStars(value){
+    stars.forEach(star => {
+        if(star.dataset.value <= value){
+            star.classList.add("hover");
+        }
+    });
+}
+
+function setActiveStars(value){
+    stars.forEach(star => {
+        star.classList.remove("active");
+        if(star.dataset.value <= value){
+            star.classList.add("active");
+        }
+    });
+}
+
+function resetStars(){
+    stars.forEach(star => star.classList.remove("hover"));
+}
+</script>
+
+</body>
+</html>

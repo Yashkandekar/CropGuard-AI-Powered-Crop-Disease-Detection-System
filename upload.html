@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CropGuard | Upload Crop Image</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:"Segoe UI", Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:#f4f6f5;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#ffffff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 50px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+    color:#2f6f44;
+}
+
+.nav-links a{
+    margin-left:25px;
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#2f6f44;
+}
+
+/* BACKGROUND */
+.upload-section{
+    min-height:calc(100vh - 70px);
+    background:
+        linear-gradient(rgba(20,80,40,0.55), rgba(20,80,40,0.55)),
+        url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+/* CARD */
+.upload-card{
+    background:#e8f5e9;
+    width:100%;
+    max-width:560px;
+    padding:45px;
+    border-radius:22px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.2);
+    text-align:center;
+    backdrop-filter: blur(5px);
+}
+
+
+.upload-card h1{
+    margin:0;
+    font-size:32px;
+    color:#1f3d2b;
+}
+
+.upload-card p{
+    margin:14px 0 28px;
+    font-size:15px;
+    color:#555;
+    line-height:1.6;
+}
+
+/* DROP BOX */
+.drop-box{
+    border:2px dashed #2f6f44;
+    border-radius:18px;
+    padding:35px;
+    min-height:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    background:#f1faf2;
+    transition:0.3s;
+}
+
+.drop-box:hover{
+    background:#dff2e3;
+    transform:scale(1.02);
+}
+
+.drop-box i{
+    font-size:38px;
+    margin-bottom:10px;
+    color:#2f6f44;
+}
+
+.steps{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+    font-size:14px;
+    color:#2f6f44;
+    font-weight:500;
+}
+
+
+.drop-box:hover{
+    background:#eef6f1;
+}
+
+.drop-box span{
+    font-size:15px;
+    color:#2f6f44;
+    font-weight:500;
+}
+
+/* PREVIEW */
+.preview{
+    display:none;
+}
+
+.preview img{
+    max-width:100%;
+    max-height:240px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* BUTTON */
+.upload-card button{
+    margin-top:30px;
+    padding:15px 45px;
+    background:#2f6f44;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+.upload-card button:hover{
+    background:#245a36;
+    transform:translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">🌱 CropGuard</div>
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="upload.html">Upload Image</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+<!-- UPLOAD SECTION -->
+<section class="upload-section">
+
+    <div class="upload-card">
+        <h1>Upload Crop Image</h1>
+        <p>
+            Upload a clear image of the crop leaf.
+            Our AI system will analyze the image and
+            detect possible diseases or deficiencies.
+        </p>
+        <p>
+            This site only works with the vegitables like potato, tomato and Pepper
+        </p>
+        <!-- ✅ SINGLE FORM -->
+        <form action="upload.php" method="post" enctype="multipart/form-data">
+
+            <!-- ✅ SINGLE FILE INPUT -->
+            <input type="file" name="image" id="imageInput" accept="image/*" hidden required>
+
+            <div class="drop-box" id="dropBox">
+                <span>📤 Click to upload image</span>
+            </div>
+
+            <div class="preview" id="previewBox">
+                <img id="previewImg">
+            </div>
+            
+            <button type="submit">Analyze Crop Image</button>
+        </form>
+    </div>
+    
+</section>
+
+<script>
+const input = document.getElementById("imageInput");
+const dropBox = document.getElementById("dropBox");
+const previewImg = document.getElementById("previewImg");
+const previewBox = document.getElementById("previewBox");
+
+dropBox.addEventListener("click", () => {
+    input.click();
+});
+
+input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
+
+    previewImg.src = URL.createObjectURL(file);
+    previewBox.style.display = "block";
+    dropBox.style.display = "none";
+});
+</script>
+
+</body>
+</html>

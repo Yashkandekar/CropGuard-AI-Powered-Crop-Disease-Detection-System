@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CropGuard | Register</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Background only for register page */
+.register-bg {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(20, 80, 40, 0.88), rgba(20, 80, 40, 0.88)),
+        url("https://images.unsplash.com/photo-1523348837708-15d4a09cfac2");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-bg">
+
+    <div class="card">
+
+        <div class="logo">🌱 CropGuard</div>
+        <h2>Create Account</h2>
+        <p>Register to monitor your crops</p>
+
+        <form action="registers.php" method="post" onsubmit="return checkPassword()">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="you@example.com">
+
+        <label>Password</label>
+        <div class="input-box">
+            <input type="password" name="password" id="p1" required>
+            <span class="eye" onclick="toggle('p1')">👁</span>
+        </div>
+
+        <label>Confirm Password</label>
+            <div class="input-box">
+            <input type="password" id="p2" required>
+            <span class="eye" onclick="toggle('p2')">👁</span>
+    </div>
+
+    <button type="submit">Create Account</button>
+</form>
+
+
+        <div class="back">
+            Already have an account? <a href="index.html">Sign in</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggle(id) {
+    const f = document.getElementById(id);
+    f.type = f.type === "password" ? "text" : "password";
+}
+
+function checkPassword() {
+    if (p1.value !== p2.value) {
+        alert("Passwords do not match");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
